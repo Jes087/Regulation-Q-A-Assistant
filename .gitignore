@@ -1,0 +1,25 @@
+# Personal planning docs — keep local, never publish
+*Build Plan*.md
+
+# Local tooling
+.claude/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# IDE / OS
+.vscode/
+.DS_Store
+Thumbs.db
