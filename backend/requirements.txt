@@ -1,0 +1,4 @@
+# Ingestion & app dependencies (week 1: download script)
+# Keep minimal; add only with a reason.
+requests>=2.32,<3
+beautifulsoup4>=4.13,<5
