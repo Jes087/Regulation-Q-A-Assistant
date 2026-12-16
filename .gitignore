@@ -9,6 +9,9 @@
 .env.*
 !.env.example
 
+# Downloaded documents -- raw regulator content stays local, never republished in git
+data/
+
 # Python
 __pycache__/
 *.py[cod]

@@ -4,6 +4,32 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2026-12-16 — First ingestion: all 367 Master Directions downloaded, zero failures
+
+**Numbers:**
+
+- 367/367 documents (363 in the full run + 4 from sample tests), 0 failures.
+  Run took ~16 min at a 1.2s + jitter politeness delay.
+- Corpus: ~3.45M words total; median document ~6.7k words; largest ~117k words
+  (701k chars); smallest ~835 words. No document under 5k chars — every doc has
+  real text, confirming the "clean HTML" premise from the research pass.
+- "Updated as on" stamps found on 201/367 docs (version metadata for free).
+- Storage: `data/raw/rbi_master_directions/{html/, text/, metadata.jsonl,
+  manifest.json}` — gitignored; raw regulator content stays local, never published.
+
+**Two bugs the sample run caught before the full run (both would have corrupted
+metadata silently across all 367 docs):**
+
+1. The "Updated as on" stamp lives inside an `<img title='...'>` attribute, not in
+   visible text — `soup.get_text()` can't see it. Fixed by regexing the raw HTML.
+2. The date regex used 3-letter months (`[A-Z][a-z]{2}`), so "November 22, 2018"
+   never matched. Fixed to full month names (`[A-Z][a-z]+`).
+
+**Scope decision:** use all 367 (rationale in docs/DATA_SOURCES.md).
+
+**Next:** structure-aware parse/chunk → docker-compose (Qdrant, Postgres, Redis) →
+embed/index → vector-only baseline + `/ask` endpoint.
+
 ## 2026-12-16 — Data source locked: RBI Master Directions (v1)
 
 **Decision:** one regulator for v1 — RBI Master Directions, scoped to a coherent

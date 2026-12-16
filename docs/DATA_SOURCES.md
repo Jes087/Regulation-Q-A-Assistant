@@ -2,7 +2,9 @@
 
 Decision record for the document corpus used by the Regulation Q&A Assistant.
 Research verified live on 2026-12-15/16 via four parallel web-verification passes.
-Documents have NOT been downloaded yet — the download script is the next Week 1 task.
+Downloaded on 2026-12-16 — see Download log below. Script:
+`backend/app/ingestion/download_rbi.py` (resumable; rerun to pick up new/updated
+documents).
 
 ## Decision
 
@@ -29,8 +31,11 @@ MSME, currency, payments, agency banks) ~36.
 
 - Candidate scope A: all banking RE families ≈ 242 docs.
 - Candidate scope B: banks + NBFCs + ARCs ≈ 287 docs.
-- Final pick: keep the largest coherent set that survives the download-quality check
-  (text present, structure intact), target 150–300.
+- Outcome: the download-quality check passed for the ENTIRE listing (every document
+  yielded clean text — smallest is ~5k chars), so v1 uses **all 367**. Still one
+  regulator, one document family; the plan's 100–300 was a sizing guide, and a
+  coherent 367 beats an arbitrary trim. Strict-scope fallback if ever needed:
+  banks + NBFCs + ARCs ≈ 287 docs.
 
 ## Source URLs (legacy platform — pin these; the new portal is JS-only)
 
@@ -64,7 +69,18 @@ Verified https://www.rbi.org.in/Scripts/Disclaimer.aspx ("Disclaimer and Website
 
 | Date | Scope | Docs fetched | Notes |
 | --- | --- | --- | --- |
-| (pending) | | | |
+| 2026-12-16 | Full listing (all categories) | 367/367, 0 failures | 363 in full run (~16 min) + 4 from sample tests. See results below. |
+
+### Download results (2026-12-16)
+
+- 367 documents, 0 failed. HTML snapshot + best-effort text for every document.
+- Corpus size: ~20.7M chars ≈ **3.45M words**. Median document ~40.6k chars
+  (~6.7k words); largest 701k chars; smallest 5.0k chars.
+- "Updated as on" version stamp present on **201/367** documents.
+- Layout (gitignored under `data/`): `data/raw/rbi_master_directions/`
+  containing `html/{id}.html`, `text/{id}.txt`, `metadata.jsonl` (id, title,
+  category, block date, updated-as-on, pdf url/size, sha256, fetch status),
+  `manifest.json` (per-run summary), `listing.json` (parsed listing).
 
 ## Alternatives evaluated (and why not for v1)
 
