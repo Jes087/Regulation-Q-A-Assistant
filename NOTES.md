@@ -4,6 +4,64 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2026-12-17 — Structure-aware chunking: 17,705 chunks, 5 bugs diagnosed and fixed
+
+**Result:** all 367 docs → **17,705 chunks** (median 1,008 chars, p25 829, p75 1,550,
+max 2,400; ~20.8M chars ≈ raw corpus size). 2.1% of chunks are preamble-only;
+837 distinct top-level sections; 1,108 chunks carry rendered tables. Every chunk
+carries: doc id/title, regulator, doc_type, category, block date, updated-as-on,
+source URL, section path (e.g. `CHAPTER VI - Customer Due Diligence > Clause 8.2`),
+chunk index. Output: `data/processed/rbi_master_directions/chunks.jsonl`.
+
+**Chunking decisions (deliberate, to be revisited with eval numbers in week 2):**
+
+- Structure detection is regex-based over text blocks (RBI's HTML has no semantic
+  headings). Three heading styles handled: `CHAPTER – I TITLE`, `Chapter I: T`,
+  `A) TITLE` (short docs), plus `ANNEX – II: T` / `Annex 1` and numbered clauses.
+- Chunk = clause-group merged toward 1,500 chars, hard max 2,400, **no raw-text
+  overlap** — context rides on section-path metadata instead (the overlap trade-off
+  gets measured in the ablation, not guessed).
+- Chunk metadata keeps the section path of its FIRST block; chunks may span clauses.
+- Tables: RBI wraps whole documents in layout tables → unwrapped to text flow;
+  genuine data tables rendered `cell | cell` per row, never split mid-row.
+
+**The bug hunt (all found by testing on 3 sample docs before the full run):**
+
+1. **Regex crash:** en/em dashes (`–`, `—`) inside a character class formed an
+   invalid range (`—` to `:`). Fix: `–`/`—` escapes.
+2. **Silent data doubling:** `--refresh` opened `chunks.jsonl` in append mode, so
+   re-runs stacked duplicates (a doc counted 228+94 chunks). Fix: refresh truncates.
+3. **Dead code path:** the orphan-chunk cleanup built `final` but the chunk loop
+   still iterated `raw` — the merge result was computed and thrown away. Symptom:
+   64-char chunks. Fix: one line, `raw = final`.
+4. **Nested-table double emission:** layout-table recursion used `find_all('tr')`,
+   which grabs rows at ALL depths — a nested table's content walked via the outer
+   recursion AND again via its own node (198k chars emitted vs 86k actual). Fix:
+   `_direct_rows()` — only each table's own rows, with a generic-recursion
+   fallback for RBI's malformed `<table><table>` nesting (zero direct rows).
+5. **Leaf flattening:** RBI wraps content in `<font>`/`<span>` leaves where line
+   breaks are `<br>`s and the whole 86k-char body sat in ONE `<td>`. Splitting at
+   `<br>` AND block-level descendants (p/table/tr/headings), with tables found in
+   leaves rendered row-wise and fingerprint-deduped like everywhere else.
+
+**Correction to an earlier claim (2026-12-18):** I first believed RBI "ships
+duplicate content — one annex table appears 4× in the DOM". That was WRONG.
+Verified against the raw HTML: the district table occurs exactly once in the
+source bytes. The "4×" came from counting ancestor wrapper tables whose
+`get_text()` includes nested descendants — 1 real table + 3 wrappers that
+*contain* it. The actual output duplication (38,180 → 17,705 chunks) was caused
+by the deep-row walk bug (#4) emitting nested-table content through multiple
+tree paths, plus leaf flattening (#5) fragmenting cells. The real RBI quirk is
+**malformed legacy HTML** — `<table>` directly inside `<table>`, unclosed tags,
+the whole 86k-char body in one `<td>` — from a 2000s-era ASPX CMS; each parser
+repairs it into a different tree. Lesson recorded: verify against the raw
+source before blaming the data. (The table-fingerprint and ≥300-char block
+dedupe stay in the code as safety nets; on the fixed parser they fire zero
+times on the sample docs.)
+
+**Next:** docker-compose (Qdrant, Postgres, Redis) → embed + index → vector-only
+baseline retrieval → minimal `/ask`.
+
 ## 2026-12-16 — First ingestion: all 367 Master Directions downloaded, zero failures
 
 **Numbers:**
