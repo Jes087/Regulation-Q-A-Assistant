@@ -1,0 +1,53 @@
+# Local infrastructure — one command: docker compose up -d
+# Qdrant is the vector store (dense+sparse capable — hybrid search comes in week 2).
+# Postgres and Redis are provisioned now per the plan but unused until the API stage.
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: regqa-qdrant
+    ports:
+      - "6333:6333" # HTTP API
+      - "6334:6334" # gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:6333/healthz || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: regqa-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-regqa}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-regqa_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-regqa}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-regqa}"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+    container_name: regqa-redis
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  qdrant_data:
+  postgres_data:
+  redis_data:
