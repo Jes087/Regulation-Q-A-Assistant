@@ -4,6 +4,43 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2026-12-20 — Embeddings + Qdrant baseline: 17,705 points, first real retrieval
+
+**Setup:** Docker Compose (Qdrant v1.12.4, Postgres 16, Redis 7) with healthchecks;
+pydantic-settings config reading repo `.env`; thin embedding interface
+(`embed_documents` vs `embed_query` — BGE models need a query-only instruction
+prefix, hidden inside the implementation so callers can't get it wrong).
+
+**Numbers:**
+
+- Model: BAAI/bge-small-en-v1.5, 384-dim, cosine, normalized vectors, CPU.
+- Full index: 17,705/17,705 points verified in Qdrant. ~45 min at ~6 chunks/s —
+  CPU-bound at ~2k tokens/s sustained (chunks are ~1,000 chars). If re-indexing
+  becomes a chore: smaller model, ONNX (fastembed), or GPU. Not blocking.
+- Point IDs: UUIDv5 of chunk_id → re-runs upsert over the same points, never
+  duplicate. Collection is dense-only for the week-1 baseline; hybrid (sparse)
+  joins in week 2.
+
+**First searches (the honest findings):**
+
+- KYC question → top hits are the three KYC Master Directions (UCB/LAB/RRB),
+  section path `CHAPTER VI - CDD Procedure > Clause 27`, score 0.771. Breadcrumbs
+  work as citations.
+- Gold-loan PSL limit → right document, WRONG clause ("Education ₹25 lakh" at
+  0.777 instead of the gold-loan clause). Dense-only retrieval is domain-accurate
+  but clause-imprecise — the empirical case for week 2's hybrid + rerank ablation.
+- Out-of-corpus SEBI question → score **0.780** (an RBI chunk citing SEBI MF
+  regulations), HIGHER than the good KYC hits. All-banking text lives in a narrow
+  cosine band (~0.75–0.80), so score-only refusal thresholds are unsafe — the
+  empirical case for week 3's refusal path (retrieval-score check AND LLM check).
+
+**Small bugs caught by the smoke test:** Windows cp1252 console crashes printing
+RBI en-dashes (fixed: force UTF-8 stdout/stderr in the CLI); `payload` typed
+`dict | None` in qdrant-client stubs (fixed: `hit.payload or {}`).
+
+**Next:** minimal FastAPI `/ask` (vector-only retrieval → grounded prompt →
+citations) — then week 2: gold set, hybrid retrieval, ablation table.
+
 ## 2026-12-17 — Structure-aware chunking: 17,705 chunks, 5 bugs diagnosed and fixed
 
 **Result:** all 367 docs → **17,705 chunks** (median 1,008 chars, p25 829, p75 1,550,

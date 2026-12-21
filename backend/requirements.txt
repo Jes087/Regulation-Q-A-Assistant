@@ -1,4 +1,8 @@
-# Ingestion & app dependencies (week 1: download script)
+# Ingestion & app dependencies
 # Keep minimal; add only with a reason.
 requests>=2.32,<3
 beautifulsoup4>=4.13,<5
+pydantic-settings>=2.0,<3
+qdrant-client>=1.12,<2
+sentence-transformers>=3.0
+
