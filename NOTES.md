@@ -4,6 +4,43 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2026-12-22 — First end-to-end grounded answer: /ask is live with citations + refusal
+
+**Pipeline:** POST /ask → retrieve top-5 from Qdrant → grounded prompt (injection
+fences, sources as data) → Gemini structured output → citation mapping → response.
+
+**The anti-hallucination core:** the LLM outputs only source NUMBERS it used; the
+pipeline maps numbers → stored payload metadata. Hallucinated citations are
+structurally impossible, not merely discouraged. First answer demonstrated it:
+the LLM used 2 of 5 retrieved sources and correctly ignored the Universal Bank
+and WOS documents also in context.
+
+**Numbers:**
+
+- Grounded answer, end-to-end ~8s (embed ~1s, retrieval ~0.3s, Gemini ~6s).
+  Question: SFB minimum capital → ₹300 crore + UCB-transition exception
+  (₹150 crore → ₹300 crore in 5 years), cited to SFB Licensing Guidelines
+  Clause 18 & 67 with official RBI source URLs. Correct.
+- Refusal verified: SEBI expense-ratio question (out of corpus) → grounded=false,
+  0 of 5 citations used, honest "sources do not contain" answer. This is the
+  question that scored 0.780 in raw search — LLM-judged groundedness beat the
+  naive score threshold exactly as the measurement predicted.
+
+**Bugs caught in the first live test:**
+
+1. `GenerateContentConfig(timeout=...)` rejected by this google-genai SDK version
+   ("Extra inputs are not permitted") — timeout belongs on the HTTP layer
+   (HttpOptions at client construction, ms, with a version-tolerant fallback).
+2. `gemini-2.5-flash` is closed to NEW API users (404; Google's error names the
+   replacement) → switched to `gemini-3.5-flash-lite`. Model names age fast;
+   keep them in config, never hardcoded.
+
+**Also fixed this session:** Docker Desktop doesn't auto-start on login here —
+recurring friction; consider Settings → General → start-on-login.
+
+**Next (week 2):** gold question set (50–100) → hybrid retrieval (sparse + fusion
++ rerank) → ablation table (vector-only vs hybrid vs hybrid+rerank) → eval runner.
+
 ## 2026-12-20 — Embeddings + Qdrant baseline: 17,705 points, first real retrieval
 
 **Setup:** Docker Compose (Qdrant v1.12.4, Postgres 16, Redis 7) with healthchecks;

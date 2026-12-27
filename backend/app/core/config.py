@@ -30,6 +30,14 @@ class Settings(BaseSettings):
     embedding_batch_size: int = 64
     embedding_threads: int = 0  # 0 = let the BLAS library decide
 
+    # --- Generation (LLM) ---
+    gemini_api_key: str = ""  # required for /ask; free key at aistudio.google.com
+    gemini_model: str = "gemini-3.5-flash-lite"
+    llm_timeout_seconds: float = 60.0
+
+    # --- Retrieval ---
+    top_k: int = 5
+
 
 @lru_cache
 def get_settings() -> Settings:
