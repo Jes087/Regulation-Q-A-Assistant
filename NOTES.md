@@ -4,6 +4,42 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2026-12-27 — Gold set + eval runner: dense-only baseline measured
+
+**Artifacts:** `eval/gold_set.jsonl` (19 questions: 16 answerable, 3 out-of-scope;
+every expected_source verified against actual chunk labels) + `backend/app/eval/`
+(gold loader with validation, hit@k / MRR / recall@k, CLI runner writing
+`eval/results/*.json`). This JSON file is the seed of the week-2 ablation table.
+
+**Discovery — RBI's RE-wise template duplication shapes eval design:** the same
+regulatory fact appears in SEVERAL RE-wise documents (the Small Account credit
+limit lives in 7 KYC docs; the ₹50,000 CDD threshold in 20 chunks across 10 docs),
+with drifting clause numbers between families (Clause 26 vs 27, CB KYC uses
+Clause 92). Gold questions therefore need FAMILY-WIDE expected_sources: v1 with
+one strict doc scored 0.647 hit@5, but retrieval was returning *semantically
+correct* sibling-doc hits. After computing all true locations per fact:
+hit@5 0.812, hit@10 0.938, MRR 0.632, recall@10 0.850. The "misses" were my
+gold set's fault, not retrieval's — exactly the "evaluation fooling myself"
+risk the plan warns about, caught by checking what was actually retrieved.
+
+**One gold question dropped (gold-005):** "which paragraph specifies Small
+Account operations?" has doc-variant-dependent answers (paragraph 27 in co-op
+families, different numbering in Commercial Banks KYC) — a single-number
+reference answer would be wrong for half the family. Rewriting it family-aware
+is a TODO if the question type is worth keeping.
+
+**Remaining miss (1/16):** the definition-style question ("How is a Small
+Account defined?") retrieves the operational limit chunks, not the terse
+definition chunk — short definition sentences carry weak dense-signal. Named
+failure mode for week 2's hybrid (exact-term boost) + reranker ablation.
+
+**Perf bug fixed:** the embedder was reloaded per call (model load ~8 s every
+question/eval item) — now an lru_cache singleton keyed on (model, device,
+batch). /ask latency should drop ~8 s → ~2-3 s; eval runs 4× faster.
+
+**Next:** hybrid retrieval (sparse + fusion) → reranker → ablation table vs
+this baseline; then answer-mode eval (LLM judge) on top.
+
 ## 2026-12-22 — First end-to-end grounded answer: /ask is live with citations + refusal
 
 **Pipeline:** POST /ask → retrieve top-5 from Qdrant → grounded prompt (injection
