@@ -37,6 +37,13 @@ class Settings(BaseSettings):
 
     # --- Retrieval ---
     top_k: int = 5
+    retrieval_mode: str = "dense"  # "dense" | "hybrid" | "rerank" — flip after eval wins
+    hybrid_prefetch_limit: int = 50  # candidates per branch before RRF fusion
+
+    # --- Reranking (funnel stage 2) ---
+    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    rerank_candidates: int = 50  # how many hybrid candidates get rescored
+    rerank_batch_size: int = 16  # low: 5.9 GB machine
 
 
 @lru_cache

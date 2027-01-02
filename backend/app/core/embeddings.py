@@ -18,6 +18,8 @@ import os
 # thread-pool caps MUST be set before torch/numpy load — OpenBLAS allocates
 # per-thread buffers, which is what OOMs low-RAM machines. Values come from
 # settings at import time of config (cheap import, no heavy deps).
+from functools import lru_cache
+
 from app.core.config import get_settings as _get_settings_for_threads
 
 _threads = _get_settings_for_threads().embedding_threads
@@ -86,13 +88,16 @@ class LocalEmbedder(BaseEmbedder):
         return vector.tolist()
 
 
+@lru_cache
+def _cached_embedder(model_name: str, device: str, batch_size: int) -> LocalEmbedder:
+    """Model load is expensive (~10 s, hundreds of MB) — one instance per
+    (model, device, batch) triple for the whole process."""
+    return LocalEmbedder(model_name, device=device, batch_size=batch_size)
+
+
 def get_embedder(settings: Settings | None = None) -> BaseEmbedder:
     """Factory. Week 1 ships the local embedder; an API-backed implementation
     (e.g. Gemini embeddings) slots in here later, selected from settings —
     which then also enables the "two embedding models compared" ablation."""
     settings = settings or get_settings()
-    return LocalEmbedder(
-        settings.embedding_model,
-        device=settings.embedding_device,
-        batch_size=settings.embedding_batch_size,
-    )
+    return _cached_embedder(settings.embedding_model, settings.embedding_device, settings.embedding_batch_size)

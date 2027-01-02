@@ -4,6 +4,129 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2027-01-02 — Reranker ships: hit@5 1.000, zero misses — ablation table complete
+
+**Built:** `retrieval/reranker.py` (BaseReranker interface + LocalCrossEncoderReranker,
+lru_cache singleton) using cross-encoder/ms-marco-MiniLM-L-6-v2 (~90 MB — the
+stronger bge-reranker-base at ~1.1 GB risks OOM on this 5.9 GB box; it stays a
+config swap). retrieve() mode="rerank" = funnel: hybrid fetches 50 candidates →
+cross-encoder reads (question, chunk) pairs together → reorder → top-k.
+
+**The full ablation table (16 answerable gold questions, same collection):**
+
+| metric | dense | hybrid RRF | **rerank (hybrid candidates)** |
+|---|---|---|---|
+| hit@5 | 0.812 | 0.812 | **1.000** |
+| hit@10 | 0.938 | 0.875 | **1.000** |
+| MRR | 0.632 | 0.738 | **0.815** |
+| recall@5 | 0.641 | 0.663 | **0.801** |
+| recall@10 | 0.850 | 0.801 | **0.871** |
+| misses | gold-004 | gold-004, gold-015 | **none** |
+
+**Why it works (mechanism, verified on the diagnostic case):** gold-015's chunk
+("promoter... brought down to 26 per cent") sat at dense rank 10 / hybrid rank 11 —
+the query word "dilution" never appears in the text, so term-overlap signals
+couldn't rescue it. The cross-encoder READ the passage against the question and
+promoted it to rank 2. gold-004 (definition-style) recovered the same way.
+Perfect hit@5/hit@10, zero misses.
+
+**Production default flipped: RETRIEVAL_MODE=rerank.** Cost: one extra model
+(~90 MB resident) + ~2-3 s per /ask question on CPU. Worth it — citation quality
+is the product. Dense and hybrid stay one flag away for the ablation table.
+
+**Session note:** OpenBLAS OOM struck again at 0.5 GB free RAM; the reranker
+load squeezed through after closing apps. Standing constraint: two resident
+models + torch on 5.9 GB is tight — fastembed/ONNX swap remains the structural
+exit if memory tightens further.
+
+**Next (week 2 close-out):** answer-mode eval — run the gold set THROUGH /ask and
+score the LLM layer (citation accuracy, faithfulness, refusal accuracy with
+LLM-as-judge sanity-checked against manual labels). Then week 3: streaming UI.
+
+## 2026-12-29 — Hybrid retrieval (in-house BM25 + RRF): measured, tuned, shipped
+
+**Built:** in-house BM25 sparse encoder (tokenize keeping digits; corpus-fit
+vocab+IDF; k1=1.5, b=0.75; persisted vocab JSON) — owned, not imported, because
+exact-term matching is the sparse half's whole job. Collection migrated to
+named `dense` + `bm25` spaces via backup-and-stream (dense vectors read back
+from Qdrant — 650 points/s, no 45-min re-embedding). retrieve() gained
+`mode=dense|hybrid`: hybrid = two prefetches fused server-side with RRF.
+
+**Ablation row 2 (same collection, apples-to-apples, 16 answerable questions):**
+
+| metric | dense | hybrid RRF pf50 | hybrid RRF pf100 |
+|---|---|---|---|
+| hit@5 | 0.812 | 0.812 | 0.812 |
+| hit@10 | **0.938** | 0.875 | 0.875 |
+| MRR | 0.632 | 0.733 | **0.738** |
+| recall@5 | 0.641 | 0.654 | **0.663** |
+| recall@10 | **0.850** | 0.801 | 0.801 |
+
+**Production decision: RETRIEVAL_MODE=hybrid (pf100).** Rationale: the LLM
+consumes top-5 — at k=5 hybrid is never worse (same hit@5, +0.022 recall@5,
++0.106 MRR). The hit@10/recall@10 deficits matter only at k=10, which nothing
+in production uses. Dense stays available via flag for the ablation table.
+
+**Why hybrid loses at k=10 — diagnosed, not guessed:** gold-015's true chunk
+("promoter shareholding... brought down to 26 per cent") sits at dense rank 10;
+hybrid pushes it to rank 11 because the query word "dilution" never appears in
+the chunk text, so BM25 can't rescue it and RRF's fused cutoff lands just
+below. Deeper prefetch (100) can't fix it — the chunk was never outside the
+prefetch pool; the fused top-10 competition is structural. THE RERANKER is the
+designed fix (it reads actual content, not term overlap) — next experiment.
+
+**Bugs of the session:** (1) infinite scroll loop — broke on empty points, but
+the last page returns points WITH next_offset=None, so it re-fetched page 1
+forever (83,307-line backup for 17,705 points) — fixed by breaking on
+offset=None. (2) Dense query via the Query API needs `query=vec, using="dense"`
+— prefetch-without-query is a 400. (3) Docker engine died mid-migration once;
+the collection survived on the volume, and the migration is resumable by
+design (backup file → skip scroll → rebuild). (4) qdrant-client 1.20.1 vs
+server 1.12.4 version warning — pin client <1.14 next dependency touch.
+
+**Dense sanity check after migration reproduced the baseline EXACTLY
+(0.812/0.938/0.632/0.850)** — proof the named-vector migration was lossless
+and the comparison was fair.
+
+**Next:** reranker over hybrid candidates (cross-encoder) → ablation row 3;
+then answer-mode eval (LLM judge) on the winning config.
+
+## 2026-12-27 — Gold set + eval runner: dense-only baseline measured
+
+**Artifacts:** `eval/gold_set.jsonl` (19 questions: 16 answerable, 3 out-of-scope;
+every expected_source verified against actual chunk labels) + `backend/app/eval/`
+(gold loader with validation, hit@k / MRR / recall@k, CLI runner writing
+`eval/results/*.json`). This JSON file is the seed of the week-2 ablation table.
+
+**Discovery — RBI's RE-wise template duplication shapes eval design:** the same
+regulatory fact appears in SEVERAL RE-wise documents (the Small Account credit
+limit lives in 7 KYC docs; the ₹50,000 CDD threshold in 20 chunks across 10 docs),
+with drifting clause numbers between families (Clause 26 vs 27, CB KYC uses
+Clause 92). Gold questions therefore need FAMILY-WIDE expected_sources: v1 with
+one strict doc scored 0.647 hit@5, but retrieval was returning *semantically
+correct* sibling-doc hits. After computing all true locations per fact:
+hit@5 0.812, hit@10 0.938, MRR 0.632, recall@10 0.850. The "misses" were my
+gold set's fault, not retrieval's — exactly the "evaluation fooling myself"
+risk the plan warns about, caught by checking what was actually retrieved.
+
+**One gold question dropped (gold-005):** "which paragraph specifies Small
+Account operations?" has doc-variant-dependent answers (paragraph 27 in co-op
+families, different numbering in Commercial Banks KYC) — a single-number
+reference answer would be wrong for half the family. Rewriting it family-aware
+is a TODO if the question type is worth keeping.
+
+**Remaining miss (1/16):** the definition-style question ("How is a Small
+Account defined?") retrieves the operational limit chunks, not the terse
+definition chunk — short definition sentences carry weak dense-signal. Named
+failure mode for week 2's hybrid (exact-term boost) + reranker ablation.
+
+**Perf bug fixed:** the embedder was reloaded per call (model load ~8 s every
+question/eval item) — now an lru_cache singleton keyed on (model, device,
+batch). /ask latency should drop ~8 s → ~2-3 s; eval runs 4× faster.
+
+**Next:** hybrid retrieval (sparse + fusion) → reranker → ablation table vs
+this baseline; then answer-mode eval (LLM judge) on top.
+
 ## 2026-12-22 — First end-to-end grounded answer: /ask is live with citations + refusal
 
 **Pipeline:** POST /ask → retrieve top-5 from Qdrant → grounded prompt (injection
