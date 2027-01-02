@@ -30,7 +30,7 @@ RESULTS_DIR = REPO_ROOT / "eval" / "results"
 log = logging.getLogger("eval")
 
 
-def run_retrieval_eval(top_k: int, limit: int, tag: str) -> dict:
+def run_retrieval_eval(top_k: int, limit: int, tag: str, mode: str) -> dict:
     from app.core.embeddings import get_embedder
 
     gold = load_gold_set()
@@ -42,7 +42,7 @@ def run_retrieval_eval(top_k: int, limit: int, tag: str) -> dict:
 
     results = []
     for i, q in enumerate(gold, 1):
-        passages = retrieve(q.question, top_k=top_k)
+        passages = retrieve(q.question, top_k=top_k, mode=mode)
         ranked = [(p.doc_id, " > ".join(p.section_path), p.score) for p in passages]
         result = evaluate_question(q, ranked)
         results.append(result)
@@ -55,7 +55,7 @@ def run_retrieval_eval(top_k: int, limit: int, tag: str) -> dict:
     metrics["retrieval_top_k"] = top_k
 
     return {
-        "mode": "retrieval",
+        "mode": f"retrieval_{mode}",
         "tag": tag,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "metrics": metrics,
@@ -75,7 +75,7 @@ def run_retrieval_eval(top_k: int, limit: int, tag: str) -> dict:
 
 def print_summary(payload: dict) -> None:
     metrics = payload["metrics"]
-    print("\n=== retrieval evaluation ===")
+    print(f"\n=== retrieval evaluation ({payload['mode']}) ===")
     for key in ("hit@5", "hit@10", "mrr", "recall@5", "recall@10"):
         if key in metrics:
             print(f"  {key:10s}: {metrics[key]:.3f}")
@@ -90,12 +90,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run retrieval evaluation against the gold set.")
     parser.add_argument("--top-k", type=int, default=10, help="passages retrieved per question")
     parser.add_argument("--limit", type=int, default=0, help="evaluate first N questions (0 = all)")
+    parser.add_argument("--mode", choices=["dense", "hybrid"], default="dense", help="retrieval mode")
     parser.add_argument("--tag", default="", help="label stored in the results filename")
     args = parser.parse_args(argv)
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-    payload = run_retrieval_eval(args.top_k, args.limit, args.tag)
+    payload = run_retrieval_eval(args.top_k, args.limit, args.tag, args.mode)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")

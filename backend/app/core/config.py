@@ -37,6 +37,8 @@ class Settings(BaseSettings):
 
     # --- Retrieval ---
     top_k: int = 5
+    retrieval_mode: str = "dense"  # "dense" | "hybrid" — flip after eval wins
+    hybrid_prefetch_limit: int = 50  # candidates per branch before RRF fusion
 
 
 @lru_cache

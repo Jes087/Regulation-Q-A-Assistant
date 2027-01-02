@@ -1,0 +1,1217 @@
+{
+  "mode": "retrieval_hybrid",
+  "tag": "hybrid-pf100",
+  "generated_at": "2026-12-29T17:41:54+00:00",
+  "metrics": {
+    "hit@5": 0.8125,
+    "hit@10": 0.875,
+    "mrr": 0.7380952380952381,
+    "recall@5": 0.6629464285714286,
+    "recall@10": 0.8013392857142857,
+    "n_questions": 19,
+    "n_answerable": 16,
+    "retrieval_top_k": 10
+  },
+  "per_question": [
+    {
+      "id": "gold-001",
+      "question": "What is the aggregate credit limit for a Small Account in a financial year?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12988|Clause 26": 5,
+        "13014|Clause 26": 8,
+        "13040|Clause 26": 3,
+        "13064|Clause 26": 4,
+        "13090|Clause 27": 9,
+        "13109|Clause 27": 1,
+        "13141|Clause 27": 7
+      },
+      "retrieved": [
+        {
+          "doc_id": "13109",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 27",
+          "score": 0.625
+        },
+        {
+          "doc_id": "13116",
+          "section_path": "CHAPTER X - Operational Guidelines > Clause 90",
+          "score": 0.556
+        },
+        {
+          "doc_id": "13040",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.533
+        },
+        {
+          "doc_id": "13064",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.417
+        },
+        {
+          "doc_id": "12988",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.393
+        },
+        {
+          "doc_id": "13148",
+          "section_path": "CHAPTER X - Operational Guidelines > Clause 92",
+          "score": 0.392
+        },
+        {
+          "doc_id": "13141",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 27",
+          "score": 0.311
+        },
+        {
+          "doc_id": "13014",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.31
+        },
+        {
+          "doc_id": "13090",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 27",
+          "score": 0.225
+        },
+        {
+          "doc_id": "13127",
+          "section_path": "CHAPTER IV > Clause 42",
+          "score": 0.117
+        }
+      ]
+    },
+    {
+      "id": "gold-002",
+      "question": "How much can a Small Account holder withdraw or transfer in a month?",
+      "answerable": true,
+      "first_match_rank": 3,
+      "label_ranks": {
+        "12988|Clause 26": 8,
+        "13014|Clause 26": 3,
+        "13040|Clause 26": 5,
+        "13064|Clause 26": 10,
+        "13090|Clause 27": 0,
+        "13109|Clause 27": 0,
+        "13141|Clause 27": 0
+      },
+      "retrieved": [
+        {
+          "doc_id": "13761",
+          "section_path": "CHAPTER I - Preliminary > Clause 2",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 72",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13014",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Annex I > Clause 6",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13040",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.25
+        },
+        {
+          "doc_id": "13108",
+          "section_path": "CHAPTER V - Financial Inclusion and Accessibility > Clause 99",
+          "score": 0.25
+        },
+        {
+          "doc_id": "12156",
+          "section_path": "Clause 9.2",
+          "score": 0.2
+        },
+        {
+          "doc_id": "12988",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER II - [Deleted]1 > Annex I > Clause 6",
+          "score": 0.167
+        },
+        {
+          "doc_id": "13064",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 26",
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "id": "gold-003",
+      "question": "At what transaction amount threshold must banks carry out customer due diligence for occasional transactions?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12927|Clause 4": 0,
+        "12927|Clause 20": 9,
+        "12943|Clause 5": 0,
+        "12943|Clause 21": 7,
+        "12969|Clause 5": 0,
+        "12969|CHAPTER V - Customer Identification Procedure (CIP)": 0,
+        "12988|Clause 4": 0,
+        "12988|Clause 20": 3,
+        "13014|Clause 4": 0,
+        "13014|Clause 20": 8,
+        "13040|Clause 4": 0,
+        "13040|Clause 20": 2,
+        "13064|Clause 4": 0,
+        "13064|Clause 20": 4,
+        "13090|Clause 5": 0,
+        "13090|Clause 21": 6,
+        "13109|Clause 5": 0,
+        "13109|Clause 21": 5,
+        "13141|Clause 5": 0,
+        "13141|Clause 21": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "13141",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.7
+        },
+        {
+          "doc_id": "13040",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.643
+        },
+        {
+          "doc_id": "12988",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13064",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.45
+        },
+        {
+          "doc_id": "13109",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.444
+        },
+        {
+          "doc_id": "13090",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.393
+        },
+        {
+          "doc_id": "12943",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.278
+        },
+        {
+          "doc_id": "13014",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.25
+        },
+        {
+          "doc_id": "12927",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.159
+        },
+        {
+          "doc_id": "13064",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 38",
+          "score": 0.1
+        }
+      ]
+    },
+    {
+      "id": "gold-004",
+      "question": "How is a 'Small Account' defined in the KYC Directions?",
+      "answerable": true,
+      "first_match_rank": 0,
+      "label_ranks": {
+        "12988|Clause 4": 0,
+        "13014|Clause 4": 0,
+        "13040|Clause 4": 0,
+        "13064|Clause 4": 0,
+        "13090|Clause 5": 0,
+        "13109|Clause 5": 0,
+        "13141|Clause 5": 0
+      },
+      "retrieved": [
+        {
+          "doc_id": "12988",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 27",
+          "score": 0.533
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 33",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13064",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 27",
+          "score": 0.424
+        },
+        {
+          "doc_id": "13400",
+          "section_path": "CHAPTER VI - Disclosures, Regulatory Reporting and Repeal",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13040",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 27",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13014",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 27",
+          "score": 0.271
+        },
+        {
+          "doc_id": "13132",
+          "section_path": "CHAPTER V - Business Facilitator / Business Correspondent Model > Clause 63",
+          "score": 0.265
+        },
+        {
+          "doc_id": "13109",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 28",
+          "score": 0.244
+        },
+        {
+          "doc_id": "13090",
+          "section_path": "CHAPTER VI - Customer Due Diligence (CDD) Procedure > Clause 28",
+          "score": 0.243
+        },
+        {
+          "doc_id": "12983",
+          "section_path": "CHAPTER V",
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "gold-006",
+      "question": "What is the maximum loan amount for individual education loans to be eligible for priority sector classification?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12799|Clause 12": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 12",
+          "score": 1.0
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 10.1",
+          "score": 0.533
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 13.1",
+          "score": 0.375
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 16",
+          "score": 0.344
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 18",
+          "score": 0.291
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 21.3",
+          "score": 0.27
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 13.2",
+          "score": 0.254
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "(preamble)",
+          "score": 0.207
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 14.1",
+          "score": 0.183
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "Clause 2",
+          "score": 0.18
+        }
+      ]
+    },
+    {
+      "id": "gold-007",
+      "question": "Are loans for vocational courses covered under priority sector lending for education?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12799|Clause 12": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 12",
+          "score": 1.0
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 10.1",
+          "score": 0.667
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "Clause 2",
+          "score": 0.303
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 21.3",
+          "score": 0.273
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "(preamble)",
+          "score": 0.242
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IV",
+          "score": 0.202
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 16",
+          "score": 0.2
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER I - PRELIMINARY > Clause 4.2",
+          "score": 0.196
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 30",
+          "score": 0.17
+        },
+        {
+          "doc_id": "13061",
+          "section_path": "CHAPTER IX - Human Resource and Capacity Building > Clause 57",
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "id": "gold-008",
+      "question": "Are loans against gold jewellery acquired by banks from NBFCs eligible for priority sector status?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12799|Clause 18": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 18",
+          "score": 0.833
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 19",
+          "score": 0.833
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 18",
+          "score": 0.5
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 17",
+          "score": 0.367
+        },
+        {
+          "doc_id": "13152",
+          "section_path": "CHAPTER III - Large Exposures Framework > Clause 78",
+          "score": 0.343
+        },
+        {
+          "doc_id": "13053",
+          "section_path": "CHAPTER IV - Lending against Gold and Silver Collateral",
+          "score": 0.238
+        },
+        {
+          "doc_id": "13074",
+          "section_path": "CHAPTER II - Exposure Norms > Clause 9",
+          "score": 0.183
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 21.3",
+          "score": 0.177
+        },
+        {
+          "doc_id": "13124",
+          "section_path": "CHAPTER IV - Lending against Gold and Silver Collateral > Clause 32",
+          "score": 0.146
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 23",
+          "score": 0.146
+        }
+      ]
+    },
+    {
+      "id": "gold-009",
+      "question": "What is the standard lot size of a Priority Sector Lending Certificate (PSLC)?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12799|Annex IIIA": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA",
+          "score": 0.667
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA",
+          "score": 0.533
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 20",
+          "score": 0.526
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 21",
+          "score": 0.361
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA",
+          "score": 0.361
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA > Clause 1",
+          "score": 0.325
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 10.1",
+          "score": 0.25
+        },
+        {
+          "doc_id": "11060",
+          "section_path": "CHAPTER II > Clause 2.4",
+          "score": 0.188
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "Clause 2",
+          "score": 0.15
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "(preamble)",
+          "score": 0.148
+        }
+      ]
+    },
+    {
+      "id": "gold-010",
+      "question": "What is the minimum paid-up voting equity share capital for a Small Finance Bank?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "13135|Clause 18": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 18",
+          "score": 1.0
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 19",
+          "score": 0.667
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 22",
+          "score": 0.375
+        },
+        {
+          "doc_id": "13134",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 14",
+          "score": 0.35
+        },
+        {
+          "doc_id": "13166",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 14",
+          "score": 0.325
+        },
+        {
+          "doc_id": "13104",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 12",
+          "score": 0.291
+        },
+        {
+          "doc_id": "13086",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 14",
+          "score": 0.278
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 67",
+          "score": 0.243
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 39",
+          "score": 0.194
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 62",
+          "score": 0.187
+        }
+      ]
+    },
+    {
+      "id": "gold-011",
+      "question": "How much capital should a Small Finance Bank have readily available at the time of obtaining the banking licence?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "13135|Clause 19": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 19",
+          "score": 0.75
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 18",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 67",
+          "score": 0.353
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 72",
+          "score": 0.348
+        },
+        {
+          "doc_id": "12938",
+          "section_path": "CHAPTER III - Capital Funds and Capital Requirements > Clause 94",
+          "score": 0.265
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Universal Banks in the Private Sector > Clause 14",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13167",
+          "section_path": "Clause 17",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Annex I > Clause 6",
+          "score": 0.167
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 6",
+          "score": 0.167
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 62",
+          "score": 0.166
+        }
+      ]
+    },
+    {
+      "id": "gold-012",
+      "question": "What is the capital requirement for Urban Co-operative Banks that voluntarily transition into Small Finance Banks?",
+      "answerable": true,
+      "first_match_rank": 7,
+      "label_ranks": {
+        "13135|Clause 67": 7
+      },
+      "retrieved": [
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 8",
+          "score": 1.0
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 64",
+          "score": 0.533
+        },
+        {
+          "doc_id": "13004",
+          "section_path": "CHAPTER II",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 54",
+          "score": 0.298
+        },
+        {
+          "doc_id": "13019",
+          "section_path": "CHAPTER I - Preliminary > Clause 3",
+          "score": 0.25
+        },
+        {
+          "doc_id": "13011",
+          "section_path": "CHAPTER VIII - Financial Restructuring > Clause 52",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 67",
+          "score": 0.174
+        },
+        {
+          "doc_id": "13029",
+          "section_path": "CHAPTER I - Preliminary > Clause 2",
+          "score": 0.173
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 59",
+          "score": 0.167
+        },
+        {
+          "doc_id": "13017",
+          "section_path": "CHAPTER I - Preliminary > Clause 2",
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "id": "gold-013",
+      "question": "What is the minimum paid-up voting equity share capital for a Universal Bank?",
+      "answerable": true,
+      "first_match_rank": 3,
+      "label_ranks": {
+        "13168|Clause 14": 3
+      },
+      "retrieved": [
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 18",
+          "score": 0.6
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "(preamble)",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Universal Banks in the Private Sector > Clause 14",
+          "score": 0.367
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 19",
+          "score": 0.341
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Universal Banks in the Private Sector",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13166",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 14",
+          "score": 0.325
+        },
+        {
+          "doc_id": "13134",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 14",
+          "score": 0.31
+        },
+        {
+          "doc_id": "13086",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 9",
+          "score": 0.293
+        },
+        {
+          "doc_id": "13104",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 12",
+          "score": 0.258
+        },
+        {
+          "doc_id": "13086",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 14",
+          "score": 0.254
+        }
+      ]
+    },
+    {
+      "id": "gold-014",
+      "question": "What is the minimum net worth requirement for an NBFC converting into a Universal Bank?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "13168|Clause 14": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Universal Banks in the Private Sector > Clause 14",
+          "score": 0.643
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "(preamble)",
+          "score": 0.51
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER II - [Deleted]1 > Clause 55",
+          "score": 0.367
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER II - [Deleted]1 > Clause 57",
+          "score": 0.353
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Universal Banks in the Private Sector > Clause 8",
+          "score": 0.353
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Small Finance Banks in the Private Sector > Clause 18",
+          "score": 0.35
+        },
+        {
+          "doc_id": "13164",
+          "section_path": "CHAPTER III - Banking Outlet Authorisation > Clause 21",
+          "score": 0.25
+        },
+        {
+          "doc_id": "13135",
+          "section_path": "CHAPTER II - Voluntary Transition of Urban Co-operative Banks into Small Finance Bank > Clause 67",
+          "score": 0.216
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER II - [Deleted]1 > Annex I > Clause 7",
+          "score": 0.167
+        },
+        {
+          "doc_id": "12944",
+          "section_path": "CHAPTER II - Declaration of dividend > Clause 7",
+          "score": 0.143
+        }
+      ]
+    },
+    {
+      "id": "gold-015",
+      "question": "What are the promoter shareholding and dilution requirements for Universal Banks?",
+      "answerable": true,
+      "first_match_rank": 0,
+      "label_ranks": {
+        "13168|Clause 15": 0
+      },
+      "retrieved": [
+        {
+          "doc_id": "13086",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 11",
+          "score": 0.75
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER II - [Deleted]1 > Clause 57",
+          "score": 0.7
+        },
+        {
+          "doc_id": "13134",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 11",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13166",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 11",
+          "score": 0.45
+        },
+        {
+          "doc_id": "13104",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 11",
+          "score": 0.433
+        },
+        {
+          "doc_id": "13166",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 13",
+          "score": 0.244
+        },
+        {
+          "doc_id": "13134",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 13",
+          "score": 0.226
+        },
+        {
+          "doc_id": "13086",
+          "section_path": "CHAPTER IV - Repeal and Other Provisions > Annex I > Clause 13",
+          "score": 0.216
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "CHAPTER I - ‘On tap’ Licensing of Universal Banks in the Private Sector",
+          "score": 0.211
+        },
+        {
+          "doc_id": "13168",
+          "section_path": "(preamble)",
+          "score": 0.198
+        }
+      ]
+    },
+    {
+      "id": "gold-016",
+      "question": "Up to what transaction amount can banks rely on customer due diligence done by a third party?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12927|Clause 20": 0,
+        "12943|Clause 21": 8,
+        "12969|CHAPTER V - Customer Identification Procedure (CIP)": 0,
+        "12988|Clause 20": 3,
+        "13014|Clause 20": 4,
+        "13040|Clause 20": 5,
+        "13064|Clause 20": 7,
+        "13090|Clause 21": 6,
+        "13109|Clause 21": 2,
+        "13141|Clause 21": 1
+      },
+      "retrieved": [
+        {
+          "doc_id": "13141",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.7
+        },
+        {
+          "doc_id": "13109",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.667
+        },
+        {
+          "doc_id": "12988",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.625
+        },
+        {
+          "doc_id": "13014",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.393
+        },
+        {
+          "doc_id": "13040",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.367
+        },
+        {
+          "doc_id": "13090",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.361
+        },
+        {
+          "doc_id": "13064",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 20",
+          "score": 0.31
+        },
+        {
+          "doc_id": "12943",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.165
+        },
+        {
+          "doc_id": "13064",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.155
+        },
+        {
+          "doc_id": "13014",
+          "section_path": "CHAPTER V - Customer Identification Procedure (CIP) > Clause 21",
+          "score": 0.15
+        }
+      ]
+    },
+    {
+      "id": "gold-017",
+      "question": "Are investments in securitisation notes backed by NBFC gold loans eligible for priority sector status, and what is the standard PSLC lot size?",
+      "answerable": true,
+      "first_match_rank": 1,
+      "label_ranks": {
+        "12799|Clause 18": 1,
+        "12799|Annex IIIA": 2
+      },
+      "retrieved": [
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 18",
+          "score": 0.643
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA",
+          "score": 0.512
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 17",
+          "score": 0.5
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA",
+          "score": 0.417
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA",
+          "score": 0.317
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 21",
+          "score": 0.293
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "(preamble)",
+          "score": 0.254
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER III - DESCRIPTION OF ELIGIBLE CATEGORIES UNDER PRIORITY SECTOR > Clause 16.2",
+          "score": 0.25
+        },
+        {
+          "doc_id": "11959",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Clause 20",
+          "score": 0.23
+        },
+        {
+          "doc_id": "12799",
+          "section_path": "CHAPTER IV - MISCELLANEOUS > Annex IIIA > Clause 1",
+          "score": 0.217
+        }
+      ]
+    },
+    {
+      "id": "gold-018",
+      "question": "What are SEBI's total expense ratio rules for mutual funds?",
+      "answerable": false,
+      "first_match_rank": 0,
+      "label_ranks": {},
+      "retrieved": [
+        {
+          "doc_id": "13159",
+          "section_path": "CHAPTER III > Clause 28",
+          "score": 1.0
+        },
+        {
+          "doc_id": "13097",
+          "section_path": "CHAPTER II > Clause 18",
+          "score": 0.458
+        },
+        {
+          "doc_id": "13705",
+          "section_path": "CHAPTER IV - Calculating risk-weighted assets for market risk > Clause 44",
+          "score": 0.375
+        },
+        {
+          "doc_id": "13779",
+          "section_path": "CHAPTER IV - Disclosures, Violation of Directions, and Repeal Provisions > Annex IV > Clause 1",
+          "score": 0.344
+        },
+        {
+          "doc_id": "13111",
+          "section_path": "CHAPTER III - Disclosure in financial statements – Notes to Accounts > Clause 1",
+          "score": 0.298
+        },
+        {
+          "doc_id": "12961",
+          "section_path": "CHAPTER III - Financial Services > Clause 50",
+          "score": 0.291
+        },
+        {
+          "doc_id": "13127",
+          "section_path": "CHAPTER III > Clause 20",
+          "score": 0.234
+        },
+        {
+          "doc_id": "12961",
+          "section_path": "CHAPTER III - Financial Services > Clause 57",
+          "score": 0.221
+        },
+        {
+          "doc_id": "13162",
+          "section_path": "CHAPTER I - Preliminary > Clause 4",
+          "score": 0.198
+        },
+        {
+          "doc_id": "13066",
+          "section_path": "CHAPTER III - Disclosure in financial statements – Notes to Accounts > Clause 1",
+          "score": 0.193
+        }
+      ]
+    },
+    {
+      "id": "gold-019",
+      "question": "What is the GST rate applicable to banking services in India?",
+      "answerable": false,
+      "first_match_rank": 0,
+      "label_ranks": {},
+      "retrieved": [
+        {
+          "doc_id": "12927",
+          "section_path": "CHAPTER III - Customer Acceptance Policy > Clause 16",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13140",
+          "section_path": "CHAPTER I - Preliminary > Clause 4",
+          "score": 0.5
+        },
+        {
+          "doc_id": "13443",
+          "section_path": "CHAPTER III - Payment of Agency Commission for Conduct of Government Business by ABs > Clause 31",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13164",
+          "section_path": "CHAPTER III - Banking Outlet Authorisation > Clause 29",
+          "score": 0.333
+        },
+        {
+          "doc_id": "13271",
+          "section_path": "CHAPTER I > Clause 3",
+          "score": 0.25
+        },
+        {
+          "doc_id": "13443",
+          "section_path": "CHAPTER III - Payment of Agency Commission for Conduct of Government Business by ABs > Clause 25",
+          "score": 0.25
+        },
+        {
+          "doc_id": "13443",
+          "section_path": "CHAPTER III - Payment of Agency Commission for Conduct of Government Business by ABs > Clause 23",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13063",
+          "section_path": "CHAPTER I - Preliminary > Clause 4",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13125",
+          "section_path": "CHAPTER I - Preliminary > Clause 5",
+          "score": 0.167
+        },
+        {
+          "doc_id": "13443",
+          "section_path": "CHAPTER V - Repeal and other provisions > Annex 7",
+          "score": 0.167
+        }
+      ]
+    },
+    {
+      "id": "gold-020",
+      "question": "What are the income tax slabs for individual taxpayers in India?",
+      "answerable": false,
+      "first_match_rank": 0,
+      "label_ranks": {},
+      "retrieved": [
+        {
+          "doc_id": "13092",
+          "section_path": "CHAPTER II - Balance Sheet and Profit and Loss Account > Clause 4",
+          "score": 0.514
+        },
+        {
+          "doc_id": "12988",
+          "section_path": "CHAPTER I - Preliminary > Clause 4",
+          "score": 0.5
+        },
+        {
+          "doc_id": "12927",
+          "section_path": "CHAPTER I - Preliminary > Clause 4",
+          "score": 0.333
+        },
+        {
+          "doc_id": "12998",
+          "section_path": "CHAPTER II - Exposure Norms > Clause 12",
+          "score": 0.333
+        },
+        {
+          "doc_id": "12969",
+          "section_path": "CHAPTER I - Preliminary > Clause 5",
+          "score": 0.25
+        },
+        {
+          "doc_id": "12983",
+          "section_path": "CHAPTER III > Clause 24",
+          "score": 0.25
+        },
+        {
+          "doc_id": "12943",
+          "section_path": "CHAPTER I - Preliminary > Clause 5",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13113",
+          "section_path": "CHAPTER VI - Special Cases of Restructuring > Clause 99",
+          "score": 0.2
+        },
+        {
+          "doc_id": "13143",
+          "section_path": "CHAPTER II - Balance Sheet and Profit and Loss Account > Clause 10",
+          "score": 0.181
+        },
+        {
+          "doc_id": "13040",
+          "section_path": "CHAPTER I - Preliminary > Clause 4",
+          "score": 0.167
+        }
+      ]
+    }
+  ]
+}

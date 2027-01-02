@@ -4,6 +4,54 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2026-12-29 — Hybrid retrieval (in-house BM25 + RRF): measured, tuned, shipped
+
+**Built:** in-house BM25 sparse encoder (tokenize keeping digits; corpus-fit
+vocab+IDF; k1=1.5, b=0.75; persisted vocab JSON) — owned, not imported, because
+exact-term matching is the sparse half's whole job. Collection migrated to
+named `dense` + `bm25` spaces via backup-and-stream (dense vectors read back
+from Qdrant — 650 points/s, no 45-min re-embedding). retrieve() gained
+`mode=dense|hybrid`: hybrid = two prefetches fused server-side with RRF.
+
+**Ablation row 2 (same collection, apples-to-apples, 16 answerable questions):**
+
+| metric | dense | hybrid RRF pf50 | hybrid RRF pf100 |
+|---|---|---|---|
+| hit@5 | 0.812 | 0.812 | 0.812 |
+| hit@10 | **0.938** | 0.875 | 0.875 |
+| MRR | 0.632 | 0.733 | **0.738** |
+| recall@5 | 0.641 | 0.654 | **0.663** |
+| recall@10 | **0.850** | 0.801 | 0.801 |
+
+**Production decision: RETRIEVAL_MODE=hybrid (pf100).** Rationale: the LLM
+consumes top-5 — at k=5 hybrid is never worse (same hit@5, +0.022 recall@5,
++0.106 MRR). The hit@10/recall@10 deficits matter only at k=10, which nothing
+in production uses. Dense stays available via flag for the ablation table.
+
+**Why hybrid loses at k=10 — diagnosed, not guessed:** gold-015's true chunk
+("promoter shareholding... brought down to 26 per cent") sits at dense rank 10;
+hybrid pushes it to rank 11 because the query word "dilution" never appears in
+the chunk text, so BM25 can't rescue it and RRF's fused cutoff lands just
+below. Deeper prefetch (100) can't fix it — the chunk was never outside the
+prefetch pool; the fused top-10 competition is structural. THE RERANKER is the
+designed fix (it reads actual content, not term overlap) — next experiment.
+
+**Bugs of the session:** (1) infinite scroll loop — broke on empty points, but
+the last page returns points WITH next_offset=None, so it re-fetched page 1
+forever (83,307-line backup for 17,705 points) — fixed by breaking on
+offset=None. (2) Dense query via the Query API needs `query=vec, using="dense"`
+— prefetch-without-query is a 400. (3) Docker engine died mid-migration once;
+the collection survived on the volume, and the migration is resumable by
+design (backup file → skip scroll → rebuild). (4) qdrant-client 1.20.1 vs
+server 1.12.4 version warning — pin client <1.14 next dependency touch.
+
+**Dense sanity check after migration reproduced the baseline EXACTLY
+(0.812/0.938/0.632/0.850)** — proof the named-vector migration was lossless
+and the comparison was fair.
+
+**Next:** reranker over hybrid candidates (cross-encoder) → ablation row 3;
+then answer-mode eval (LLM judge) on the winning config.
+
 ## 2026-12-27 — Gold set + eval runner: dense-only baseline measured
 
 **Artifacts:** `eval/gold_set.jsonl` (19 questions: 16 answerable, 3 out-of-scope;
