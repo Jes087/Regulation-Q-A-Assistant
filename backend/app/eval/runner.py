@@ -90,7 +90,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Run retrieval evaluation against the gold set.")
     parser.add_argument("--top-k", type=int, default=10, help="passages retrieved per question")
     parser.add_argument("--limit", type=int, default=0, help="evaluate first N questions (0 = all)")
-    parser.add_argument("--mode", choices=["dense", "hybrid"], default="dense", help="retrieval mode")
+    parser.add_argument("--mode", choices=["dense", "hybrid", "rerank"], default="dense", help="retrieval mode")
     parser.add_argument("--tag", default="", help="label stored in the results filename")
     args = parser.parse_args(argv)
 

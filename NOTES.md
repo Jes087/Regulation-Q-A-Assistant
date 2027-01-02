@@ -4,6 +4,45 @@ Decisions, failures, and numbers, newest at the top. The goal is that any future
 session (or interview walkthrough) starts from facts, not memory. Target: at least
 five real decisions or failures by end of v1.
 
+## 2027-01-02 — Reranker ships: hit@5 1.000, zero misses — ablation table complete
+
+**Built:** `retrieval/reranker.py` (BaseReranker interface + LocalCrossEncoderReranker,
+lru_cache singleton) using cross-encoder/ms-marco-MiniLM-L-6-v2 (~90 MB — the
+stronger bge-reranker-base at ~1.1 GB risks OOM on this 5.9 GB box; it stays a
+config swap). retrieve() mode="rerank" = funnel: hybrid fetches 50 candidates →
+cross-encoder reads (question, chunk) pairs together → reorder → top-k.
+
+**The full ablation table (16 answerable gold questions, same collection):**
+
+| metric | dense | hybrid RRF | **rerank (hybrid candidates)** |
+|---|---|---|---|
+| hit@5 | 0.812 | 0.812 | **1.000** |
+| hit@10 | 0.938 | 0.875 | **1.000** |
+| MRR | 0.632 | 0.738 | **0.815** |
+| recall@5 | 0.641 | 0.663 | **0.801** |
+| recall@10 | 0.850 | 0.801 | **0.871** |
+| misses | gold-004 | gold-004, gold-015 | **none** |
+
+**Why it works (mechanism, verified on the diagnostic case):** gold-015's chunk
+("promoter... brought down to 26 per cent") sat at dense rank 10 / hybrid rank 11 —
+the query word "dilution" never appears in the text, so term-overlap signals
+couldn't rescue it. The cross-encoder READ the passage against the question and
+promoted it to rank 2. gold-004 (definition-style) recovered the same way.
+Perfect hit@5/hit@10, zero misses.
+
+**Production default flipped: RETRIEVAL_MODE=rerank.** Cost: one extra model
+(~90 MB resident) + ~2-3 s per /ask question on CPU. Worth it — citation quality
+is the product. Dense and hybrid stay one flag away for the ablation table.
+
+**Session note:** OpenBLAS OOM struck again at 0.5 GB free RAM; the reranker
+load squeezed through after closing apps. Standing constraint: two resident
+models + torch on 5.9 GB is tight — fastembed/ONNX swap remains the structural
+exit if memory tightens further.
+
+**Next (week 2 close-out):** answer-mode eval — run the gold set THROUGH /ask and
+score the LLM layer (citation accuracy, faithfulness, refusal accuracy with
+LLM-as-judge sanity-checked against manual labels). Then week 3: streaming UI.
+
 ## 2026-12-29 — Hybrid retrieval (in-house BM25 + RRF): measured, tuned, shipped
 
 **Built:** in-house BM25 sparse encoder (tokenize keeping digits; corpus-fit

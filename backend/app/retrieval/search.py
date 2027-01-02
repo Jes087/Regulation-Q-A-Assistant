@@ -1,19 +1,19 @@
-"""Vector retrieval over the indexed corpus.
+"""Vector retrieval over the indexed corpus — the ablation seam.
 
-Two modes (the ablation seam):
-- dense: semantic-only — the week-1 baseline.
-- hybrid: dense + BM25 sparse, fused server-side with Reciprocal Rank Fusion
-  (two prefetches, Qdrant's Query API merges the ranked lists). Keyword
-  matching is what regulations need ("₹300 crore", "PSLC", exact clause terms);
-  dense handles paraphrase.
+Three modes:
+- dense:   semantic-only (week-1 baseline).
+- hybrid:  dense + BM25 sparse, fused server-side with Reciprocal Rank Fusion.
+- rerank:  hybrid candidates (~50) rescored by a cross-encoder that reads
+           question + chunk together, then top-k. The precision stage.
 
-The mode is a parameter, so the eval runner can compare both against the same
-gold set; production default comes from RETRIEVAL_MODE in settings.
+The mode is a parameter, so the eval runner can compare all of them against
+the same gold set; production default comes from RETRIEVAL_MODE in settings.
 """
 
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
 
 from qdrant_client import QdrantClient, models
@@ -62,6 +62,44 @@ def _passages_from_points(points: Any) -> list[RetrievedPassage]:
     return passages
 
 
+def _dense_query(client: QdrantClient, question: str, limit: int) -> Any:
+    settings = get_settings()
+    return client.query_points(
+        collection_name=settings.qdrant_collection,
+        query=get_embedder().embed_query(question),
+        using="dense",
+        limit=limit,
+        with_payload=True,
+    )
+
+
+def _hybrid_query(client: QdrantClient, question: str, limit: int, candidate_limit: int) -> Any:
+    settings = get_settings()
+    from app.ingestion.sparse_bm25 import BM25Encoder, VOCAB_PATH
+
+    if not VOCAB_PATH.exists():
+        raise RuntimeError("bm25 vocab missing — run index_qdrant --add-sparse first")
+    encoder = BM25Encoder.load()
+    return client.query_points(
+        collection_name=settings.qdrant_collection,
+        prefetch=[
+            models.Prefetch(
+                query=get_embedder().embed_query(question),
+                using="dense",
+                limit=candidate_limit,
+            ),
+            models.Prefetch(
+                query=encoder.encode(question),
+                using="bm25",
+                limit=candidate_limit,
+            ),
+        ],
+        query=models.FusionQuery(fusion=models.Fusion.RRF),
+        limit=limit,
+        with_payload=True,
+    )
+
+
 def retrieve(
     question: str,
     top_k: int | None = None,
@@ -69,47 +107,39 @@ def retrieve(
     client: QdrantClient | None = None,
 ) -> list[RetrievedPassage]:
     settings = get_settings()
-    embedder = get_embedder()
     own_client = client is None
     client = client or get_qdrant()
     limit = top_k or settings.top_k
     mode = mode or settings.retrieval_mode
 
     try:
-        if mode == "hybrid":
-            from app.ingestion.sparse_bm25 import BM25Encoder, VOCAB_PATH
+        if mode == "dense":
+            result = _dense_query(client, question, limit)
+            passages = _passages_from_points(result.points)
 
-            if not VOCAB_PATH.exists():
-                raise RuntimeError("bm25 vocab missing — run index_qdrant --add-sparse first")
-            encoder = BM25Encoder.load()
-            result = client.query_points(
-                collection_name=settings.qdrant_collection,
-                prefetch=[
-                    models.Prefetch(
-                        query=embedder.embed_query(question),
-                        using="dense",
-                        limit=settings.hybrid_prefetch_limit,
-                    ),
-                    models.Prefetch(
-                        query=encoder.encode(question),
-                        using="bm25",
-                        limit=settings.hybrid_prefetch_limit,
-                    ),
-                ],
-                query=models.FusionQuery(fusion=models.Fusion.RRF),
-                limit=limit,
-                with_payload=True,
-            )
-        else:  # dense — single-branch search, no fusion needed
-            result = client.query_points(
-                collection_name=settings.qdrant_collection,
-                query=embedder.embed_query(question),
-                using="dense",
-                limit=limit,
-                with_payload=True,
+        elif mode == "hybrid":
+            result = _hybrid_query(client, question, limit, settings.hybrid_prefetch_limit)
+            passages = _passages_from_points(result.points)
+
+        elif mode == "rerank":
+            # funnel stage 1: hybrid fetches a wider candidate pool
+            result = _hybrid_query(client, question, settings.rerank_candidates, settings.hybrid_prefetch_limit)
+            candidates = _passages_from_points(result.points)
+            # funnel stage 2: cross-encoder reads question+chunk together
+            from app.retrieval.reranker import get_reranker
+
+            started = time.monotonic()
+            reranked = get_reranker().rerank(question, candidates)
+            rerank_seconds = time.monotonic() - started
+            passages = reranked[:limit]
+            log.info(
+                "reranked %d candidates in %.1fs -> top %d",
+                len(candidates), rerank_seconds, len(passages),
             )
 
-        passages = _passages_from_points(result.points)
+        else:
+            raise ValueError(f"unknown retrieval mode {mode!r}")
+
         log.info("retrieved %d passages [%s] for question (%d chars)", len(passages), mode, len(question))
         return passages
     finally:
